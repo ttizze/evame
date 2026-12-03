@@ -38,10 +38,11 @@ export async function getAppLogin(request: Request): Promise<Response> {
 		.AppLogin;
 	return new Response(
 		`<!doctype html>${renderToStaticMarkup(
-			<html lang={locale}>
+			<html lang={locale} translate="no">
 				<head>
 					<meta charSet="utf-8" />
 					<meta content="width=device-width, initial-scale=1" name="viewport" />
+					<meta content="notranslate" name="google" />
 					<title>{text.title}</title>
 				</head>
 				<body>

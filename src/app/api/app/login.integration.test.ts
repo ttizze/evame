@@ -119,7 +119,7 @@ describe("アプリのログイン", () => {
 		).toHaveLength(0);
 	});
 
-	it("日本語のブラウザーへ日本語の許可画面を返し共有キャッシュとiframe表示を禁止する", async () => {
+	it("日本語のブラウザーへ日本語の許可画面を返し共有キャッシュとiframe表示と自動翻訳を禁止する", async () => {
 		getSessionMock.mockResolvedValue({ user: { id: userId } });
 		const response = await getAppLogin(
 			new Request(
@@ -127,7 +127,12 @@ describe("アプリのログイン", () => {
 				{ headers: { "Accept-Language": "ja" } },
 			),
 		);
-		expect(await response.text()).toContain("アプリにアクセスを許可");
+		const html = await response.text();
+		expect(html).toContain("アプリにアクセスを許可");
+		expect(html).toMatch(/<html[^>]*\btranslate="no"/);
+		expect(html).toMatch(
+			/<meta[^>]*name="google"[^>]*content="notranslate"|<meta[^>]*content="notranslate"[^>]*name="google"/,
+		);
 		expect(response.headers.get("cache-control")).toContain("no-store");
 		expect(response.headers.get("content-security-policy")).toContain(
 			"frame-ancestors 'none'",
