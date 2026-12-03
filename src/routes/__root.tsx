@@ -35,6 +35,10 @@ export const Route = createRootRoute({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1",
 			},
+			{
+				name: "google",
+				content: "notranslate",
+			},
 			{ title: "Evame" },
 		],
 	}),
@@ -56,7 +60,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 	const direction = locale === "ar" || locale === "fa" ? "rtl" : "ltr";
 
 	return (
-		<html dir={direction} lang={locale} suppressHydrationWarning>
+		<html dir={direction} lang={locale} suppressHydrationWarning translate="no">
 			<head>
 				<HeadContent />
 			</head>

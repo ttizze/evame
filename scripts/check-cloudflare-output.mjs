@@ -18,6 +18,19 @@ import { startTursoServer } from "./turso-dev-server.mjs";
 
 const browserSuite = process.env.EVAME_BROWSER_SUITE ?? "all";
 const browserType = process.env.EVAME_BROWSER_TYPE ?? "all";
+
+function assertNoAutoTranslate(html, label) {
+	assert.ok(
+		/<html[^>]*\btranslate="no"/.test(html),
+		`${label}: html要素にtranslate="no"を設定する`,
+	);
+	assert.ok(
+		/<meta[^>]*\bname="google"[^>]*\bcontent="notranslate"|<meta[^>]*\bcontent="notranslate"[^>]*\bname="google"/.test(
+			html,
+		),
+		`${label}: Googleの自動翻訳を抑止するmetaタグを含める`,
+	);
+}
 assert.ok(
 	[
 		"all",
@@ -321,6 +334,7 @@ try {
 		editorHtml.includes("Workers保存テスト"),
 		"保存した記事を編集画面で再取得できる",
 	);
+	assertNoAutoTranslate(editorHtml, "編集画面");
 	console.log(
 		"Workersランタイムで認証済みセッションを検証し、非公開記事の新規保存・更新・編集画面を確認できる",
 	);
@@ -354,6 +368,7 @@ try {
 	);
 	const articleHtml = await article.text();
 	assert.equal(article.status, 200, articleHtml);
+	assertNoAutoTranslate(articleHtml, "記事ページ");
 	assert.ok(
 		(articleHtml.match(/<link[^>]+rel="stylesheet"/g) ?? []).length === 1,
 		"記事の小さいCSSはHTMLに含め、大きい共通CSSだけを別に取得する",
@@ -542,6 +557,7 @@ try {
 		const response = await worker.fetch("http://localhost/" + locale);
 		const html = await response.text();
 		assert.equal(response.status, 200, html.slice(0, 500));
+		assertNoAutoTranslate(html, `${locale} トップ`);
 		assert.ok(
 			(html.match(/<link[^>]+rel="stylesheet"/g) ?? []).length === 1,
 			`${locale}: トップも大きい共通CSSだけを別に取得する`,

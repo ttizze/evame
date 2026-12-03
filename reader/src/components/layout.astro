@@ -33,8 +33,8 @@ const footer = (messages[locale as keyof typeof messages] ?? messages.en)
 	.Footer;
 ---
 <!doctype html>
-<html lang={locale} dir={locale === "ar" || locale === "fa" ? "rtl" : "ltr"}>
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="/favicon.svg" />{commonLayout && <link rel="preload" as="fetch" href={`/api/reader-header?${new URLSearchParams({ locale })}`} crossorigin="use-credentials" />}<slot name="head" /></head>
+<html lang={locale} dir={locale === "ar" || locale === "fa" ? "rtl" : "ltr"} translate="no">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="google" content="notranslate" /><title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:card" content="summary_large_image" /><link rel="icon" href="/favicon.svg" />{commonLayout && <link rel="preload" as="fetch" href={`/api/reader-header?${new URLSearchParams({ locale })}`} crossorigin="use-credentials" />}<slot name="head" /></head>
   <body class="transition-colors duration-300 antialiased" data-view={view}>
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem />
     {commonLayout && <Header blog={blog} locale={locale} search={Astro.url.search} />}
